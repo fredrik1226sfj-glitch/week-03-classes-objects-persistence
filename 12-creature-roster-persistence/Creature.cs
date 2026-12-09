@@ -13,4 +13,18 @@ public class Creature
 
     // TODO: Det er valgfritt om konvertering/parsing legges her
     // eller i egne metoder/klasser.
+    
+    public string ToFileLine()
+    {
+        return $"{Name}|{Species}|{Energy}";
+    }
+
+    public static int? TryParse(string text)
+    {
+        if (int.TryParse(text, out int result))
+        {
+            return result;
+        }
+        return null;
+    }
 }
